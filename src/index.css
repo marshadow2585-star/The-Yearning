@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "VT323", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-crust: #2d1a05;
+  --color-mantle: #3b0a0a;
+  --color-void: #1a0b3e;
+  --color-singularity: #000000;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-gray-100 overflow-hidden select-none font-sans;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 0 10px rgba(0,0,0,0.8);
+  }
+  
+  .text-shadow-glow {
+    text-shadow: 0 0 20px currentColor;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Custom Gradients for Zones */
+.bg-zone-crust { background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%); }
+.bg-zone-mantle { background: radial-gradient(circle at center, #2d1a05 0%, #0a0500 100%); }
+.bg-zone-molten { background: radial-gradient(circle at center, #3b0a0a 0%, #0a0505 100%); }
+.bg-zone-void { background: radial-gradient(circle at center, #1a0b3e 0%, #05020a 100%); }
+.bg-zone-singularity { background: radial-gradient(circle at center, #000000 0%, #201020 100%); }
+
+@keyframes float-up {
+  0% { transform: translateY(0) scale(0.8); opacity: 1; }
+  100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+}
+
+.animate-float-up {
+  animation: float-up 1s ease-out forwards;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-2px, 0, 0); }
+  20%, 80% { transform: translate3d(3px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-5px, 0, 0); }
+  40%, 60% { transform: translate3d(5px, 0, 0); }
+}
+
+.animate-shake {
+  animation: shake 0.15s cubic-bezier(.36,.07,.19,.97) both;
+}
